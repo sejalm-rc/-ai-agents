@@ -1,0 +1,15 @@
+import 'dotenv/config'
+import { Agent, run } from '@openai/agents'
+
+const agent = new Agent({
+  name: "My First Agent",
+  instructions: "You are a helpful assistant",
+  model: "gpt-4o-mini"
+})
+
+async function main() {
+  const result = await run(agent, "Explain React in simple words")
+  console.log(result.finalOutput)
+}
+
+main()
